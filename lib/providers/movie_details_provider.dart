@@ -80,12 +80,33 @@ class MovieDetailsProvider extends ChangeNotifier {
         return MovieVideo.fromJson(Map<String, dynamic>.from(item as Map));
       }).toList();
     } on DioException catch (error) {
-      _errorMessage = error.message ?? 'Failed to load movie details.';
+      _errorMessage = _getErrorMessage(error);
     } catch (error) {
       _errorMessage = 'Something went wrong while loading movie details.';
     } finally {
       _isLoading = false;
       notifyListeners();
     }
+  }
+
+  String _getErrorMessage(DioException error) {
+    if (error.response?.statusCode == 401) {
+      return 'Invalid TMDB access token.';
+    }
+
+    if (error.response?.statusCode == 404) {
+      return 'Movie details were not found.';
+    }
+
+    if (error.type == DioExceptionType.connectionTimeout ||
+        error.type == DioExceptionType.receiveTimeout) {
+      return 'Connection timed out. Please try again.';
+    }
+
+    if (error.type == DioExceptionType.connectionError) {
+      return 'No internet connection.';
+    }
+
+    return 'Unable to load movie details. Please try again.';
   }
 }

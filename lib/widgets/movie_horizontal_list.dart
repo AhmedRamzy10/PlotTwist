@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '/models/movie.dart';
+import '/theme.dart';
 
 class MovieHorizontalList extends StatelessWidget {
   final String title;
@@ -79,7 +80,7 @@ class MovieHorizontalList extends StatelessWidget {
 
                       Text(
                         '★ ${movie.voteAverage.toStringAsFixed(1)}',
-                        style: const TextStyle(color: Color(0xFFF5C518)),
+                        style: const TextStyle(color: AppTheme.ratingColor),
                       ),
                     ],
                   ),

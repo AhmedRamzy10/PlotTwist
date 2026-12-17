@@ -45,21 +45,30 @@ class MovieCollectionScreen extends StatelessWidget {
                 ],
               ),
             )
-          : GridView.builder(
-              padding: const EdgeInsets.all(16),
-              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                crossAxisCount: 2,
-                childAspectRatio: 0.58,
-                crossAxisSpacing: 12,
-                mainAxisSpacing: 16,
-              ),
-              itemCount: movies.length,
-              itemBuilder: (context, index) {
-                final movie = movies[index];
+          : LayoutBuilder(
+              builder: (context, constraints) {
+                final crossAxisCount = (constraints.maxWidth / 180).floor().clamp(
+                  2,
+                  5,
+                );
 
-                return WatchlistMovieCard(
-                  movie: movie,
-                  onRemove: () => onRemove(movie),
+                return GridView.builder(
+                  padding: const EdgeInsets.all(16),
+                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: crossAxisCount,
+                    childAspectRatio: 0.58,
+                    crossAxisSpacing: 12,
+                    mainAxisSpacing: 16,
+                  ),
+                  itemCount: movies.length,
+                  itemBuilder: (context, index) {
+                    final movie = movies[index];
+
+                    return WatchlistMovieCard(
+                      movie: movie,
+                      onRemove: () => onRemove(movie),
+                    );
+                  },
                 );
               },
             ),

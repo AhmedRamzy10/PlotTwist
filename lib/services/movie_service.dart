@@ -6,7 +6,7 @@ class MovieService {
   static const String _baseUrl = 'https://api.themoviedb.org/3';
 
   static const String _accessToken = String.fromEnvironment(
-    'eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiIxOGZlYWVmNDBjNDViNmViNDc4ZjJlNThiMmMyMjM3YSIsIm5iZiI6MTc5NzI4MDM1MC4yNTUsInN1YiI6IjZiMjA1MjVlNzIwZGRiYTQ2MGJmYjI4MCIsInNjb3BlcyI6WyJhcGlfcmVhZCJdLCJ2ZXJzaW9uIjoxfQ.oJ4VJhgGbNjZT5uIeq7ENrDcXqjQM0SoWiIev6WZfYY',
+    'TMDB_ACCESS_TOKEN',
   );
   static bool get hasAccessToken => _accessToken.isNotEmpty;
 
