@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "698977147950",
+    "project_id": "plottwist-97312",
+    "storage_bucket": "plottwist-97312.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:698977147950:android:805ed6aabd802cbf7c93bf",
+        "android_client_info": {
+          "package_name": "com.example.plottwist"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCV3sy7qGebyl9mY3XdoaK_GHrZTR-D3pQ"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
