@@ -377,6 +377,9 @@ Possible improvements for future versions include:
 - Expand automated testing.
 
 ---
+## 📦 Download APK
+
+Download the latest Release APK from [GitHub Releases](https://github.com/AhmedRamzy10/PlotTwist/releases/latest).
 
 ## 📄 Credits
 
